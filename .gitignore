@@ -1,0 +1,14 @@
+# PJM data and anything derived from it (not redistributable)
+data/
+outputs/
+*.npz
+*.npy
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.env

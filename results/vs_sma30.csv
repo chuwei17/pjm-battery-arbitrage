@@ -1,0 +1,9 @@
+method,mean_diff_per_day,ci95_low,ci95_high,better_on_share_of_days
+Yesterday,0.071,-7.285,7.086,0.451
+LastWeek,-24.269,-32.933,-17.002,0.335
+ARIMA_modal,-30.638,-44.943,-19.01,0.266
+ARIMA_hourly,-31.85,-46.361,-20.272,0.247
+SSA_A,-51.94,-80.151,-28.689,0.259
+SSA_B,-16.725,-25.16,-9.536,0.302
+SSA_A_hindsight,20.912,12.159,29.291,0.853
+SSA_B_hindsight,25.283,19.458,32.215,0.8
