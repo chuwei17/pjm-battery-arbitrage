@@ -1,6 +1,6 @@
 # Battery arbitrage in the PJM day-ahead market
 
-How much of the perfect-foresight profit can a small battery earn when it has to plan on a **price forecast**? This repository answers that for a 1 MW / 4 MWh battery in the PJM Dominion (DOM) zone, 2023 – Nov 2026. It compares simple baselines, ARIMA and singular spectrum analysis (SSA) on the same footing: plan the day on the forecast, then get paid at the actual day-ahead prices.
+How much of the perfect-foresight profit can a commercial battery earn when it has to plan on a **price forecast**? This repository answers that for a 1 MW / 4 MWh battery in the PJM Dominion (DOM) zone, 2023 – Nov 2026. It compares simple baselines, ARIMA and singular spectrum analysis (SSA) on the same footing: plan the day on the forecast, then get paid at the actual day-ahead prices.
 
 ![Forecast comparison](figures/forecast_comparison.png)
 
