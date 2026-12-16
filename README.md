@@ -2,11 +2,27 @@
 
 How much of the perfect-foresight profit can a commercial battery earn when it has to plan on a **price forecast**? This repository answers that for a 1 MW / 4 MWh battery in the PJM Dominion (DOM) zone, 2023 – Nov 2026. It compares simple baselines, ARIMA and singular spectrum analysis (SSA) on the same footing: plan the day on the forecast, then get paid at the actual day-ahead prices.
 
-![Forecast comparison](figures/forecast_comparison.png)
+## Background: the PJM electricity market
+
+PJM runs the wholesale power market for 13 US states and Washington, DC. Power is traded in two steps (a "two-settlement" system):
+
+- **Day-ahead (DA) market.** By 11:00 a.m. Eastern time on the day before delivery, generators, loads and storage submit offers and bids for each hour of the next day. PJM clears the market and posts 24 hourly prices (locational marginal prices, LMPs) for every location by 1:30 p.m. A cleared schedule is a financial commitment at that price.
+- **Real-time (RT) market.** During the delivery day, PJM balances supply and demand every 5 minutes. Any difference between what was scheduled day-ahead and what actually happens is settled at the real-time price.
+
+Prices move a lot within a day because demand does: they are low overnight, rise with the morning ramp, often dip at midday, and peak in the evening. Real-time prices follow day-ahead prices on average but are far more volatile, with occasional spikes driven by weather, outages and forecast errors.
+
+A battery earns money from this daily swing: buy (charge) in cheap hours, sell (discharge) in dear ones. This study considers the day-ahead market only. The battery must commit its schedule before 11:00 on the day before, so it has to plan on a forecast of the prices it will receive.
+
+
+## What the battery does
+
+Each day the battery plans 24 hours ahead on a price forecast: it charges in the hours expected to be cheapest and discharges in those expected to be dearest, within its 1 MW power and 4 MWh energy limits, and is then paid at the actual day-ahead prices. The schedule is the optimum of the linear program in [battery/optimize.py](battery/optimize.py). On the day below, planning on the 30-day average captured 94% of the perfect-foresight profit.
+
+![Example day](figures/example_day.png)
 
 ## Main results
 
-Common period 1 Jan 2024 – 23 Nov 2026 (1,058 days). Every forecast uses only prices published before the delivery day.
+Common period 1 Jan 2024 – 23 Nov 2026 (1,058 days). Every forecast for delivery day D uses only prices published before 11:00 EPT on D−1, PJM's deadline for day-ahead bids; the latest of these are D−1's own day-ahead prices, posted on the afternoon of D−2.
 
 *Perfect foresight* is the profit the battery would earn if it knew the day's actual prices in advance: the most any forecast can achieve, and the denominator of the share below. The *hindsight* row (in italics) picks SSA's parameters using the delivery day's actual prices, which is not possible in practice; it is shown only to explain the result reported in the literature.
 
@@ -22,6 +38,10 @@ Common period 1 Jan 2024 – 23 Nov 2026 (1,058 days). Every forecast uses only 
 | *SSA B, (L, r) chosen with hindsight* | *97.2%* | *52.8* | *0.84* | *0* |
 
 The ranking is stable from year to year ([results/share_of_pf_by_year.csv](results/share_of_pf_by_year.csv)): a 30-day moving average keeps between 88.8% and 90.6% of perfect-foresight profit in every year from 2023 to 2026.
+
+
+![Forecast comparison](figures/forecast_comparison.png)
+
 
 **What we learned**
 
@@ -68,6 +88,7 @@ python scripts/03_arima_orders.py     # ~10–15 min on 8 cores
 python scripts/04_forecasts.py        # ~30–40 min on 8 cores
 python scripts/05_evaluate.py         # writes results/
 python scripts/06_figures.py          # writes figures/
+python scripts/07_example_day.py      # writes figures/example_day.png (one example day; optional date argument)
 pytest tests
 ```
 
